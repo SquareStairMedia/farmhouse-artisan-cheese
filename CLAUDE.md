@@ -10,12 +10,14 @@
 - Second submission done 2026-11-04 (after the November blog post, recipe and newsletter went live): 27 URLs from sitemap.xml, response HTTP 200 (accepted).
 - To resubmit, run tools/indexnow.py from this repo (see tools/README.md for the exact commands). It is a dry run by default and --submit sends for real. Only 200 or 202 count as success.
 
-## Note for Claude: raise this with Stephen at the start of the session
-Stephen works on many projects at once and may not remember this one. At the start of any session in this repo, before doing other work, briefly tell him in plain words:
-- This repo was the first practice site for adding Bing and the Microsoft search ecosystem (Bing Webmaster Tools, IndexNow) to SquareStair Media and client sites.
-- His real goal was using Bing Webmaster Tools data to extend his client analysis. IndexNow was a side detour that is finished. The Bing data and reporting work has NOT been started.
-- Still open: the soft 404 issue (see below), checking Bing Site Explorer for leftover WordPress URLs, redirect planning, automating IndexNow after deploys, and rolling this out to other sites.
-Then ask whether he wants to pick one of those up or do something else. Keep it short and avoid jargon. Do not start any of these without his go-ahead.
+## Bing Webmaster Tools: background and status (updated 2026-11-29)
+- This repo was the first practice site for adding Bing and the Microsoft search ecosystem (Bing Webmaster Tools, IndexNow) to SquareStair Media and client sites. The real goal is using Bing Webmaster Tools data to extend client analysis. IndexNow was a finished side detour.
+- Health checks done 2026-11-27: URL Inspection (homepage last crawled 2026-11-25, no SEO/GEO issues) and a Site Scan (26 pages, 0 errors, 0 warnings). The Bing recommendation "H1 is missing" on the homepage was stale; the header H1 added 2026-10-15 is fine. Do not change the hero for it.
+- Search Performance (Oct 18 to Nov 25): 549 impressions, 9 clicks. All clicks came from local and brand searches (homepage got 8 of 9). The blog posts cheese-prep, rinds, cheese-caves and heat-proof-cheeses got about half the page impressions and no clicks. Many long queries ending in "-filetype:pdf -site:reddit.com ..." look like AI assistants searching Bing.
+- AI Performance (beta): 41 citations from Copilot and partners (heat-proof-cheeses 11, cheese-storage-secrets 9, quebec-cheeses 9, cheese-prep 5, cheese-caves 5, recipes 2). AI citations differ from search impressions. They did not explain the late-November rise in impressions.
+- Site Explorer: Bing knows 184 URLs (95 indexed, 0 errors, 80 warnings, 9 excluded) but the site has about 26 pages. The leftover URLs are likely in the warnings and excluded views, which have NOT been exported or reviewed yet.
+- Bing data reporting for client analysis has NOT been started. The Bing Webmaster API (Settings > API Access) is the planned route; no key has been generated. When set up, keep the key on a dedicated Claude environment (never in this repo, never in chat), and check whether it can see other sites on the same Bing login.
+- Still open: export and review Site Explorer warnings/excluded URLs; Render redirects for old WordPress paths and for lowercase /blogpages/ (see Known issues); Bing API and reporting; automating IndexNow after deploys; rolling this out to other sites.
 
 ## Internal linking and recipes
 - All recipes live on one page, recipes.html, and each has an anchor (for example recipes.html#raclette). Link to the anchor, never to a made-up page. The recipe ID must stay stable once it has been shared (newsletters, blog posts).
@@ -45,8 +47,11 @@ Then ask whether he wants to pick one of those up or do something else. Keep it 
 - For other sites: nosniff, Referrer-Policy and HSTS are safe defaults. Review per site: includeSubDomains (breaks non-HTTPS subdomains), Permissions-Policy (breaks maps, payments, video), X-Frame-Options (breaks legitimate embedding). CSP is always per site.
 
 ## Known issues and upkeep
-- Unknown URLs return HTTP 200 with the "Page Not Found" page instead of a real 404 (soft 404). The site is behind Cloudflare and this repo has no rewrite rules, so check Cloudflare settings, not the code.
+- Soft 404 (tested 2026-11-27): missing URLs that end in a file type (.html, .jpg) return a real 404, but missing URLs with no file ending (/fake-folder/, /category/x/, /feed/) return HTTP 200 with the "Page Not Found" page. The site is hosted on Render and this repo has no rewrite rules, so check the Render dashboard (Redirects/Rewrites), not the code. Cloudflare is only used for Turnstile; the "server: cloudflare" header is Render's own network, not a Cloudflare account for this site.
+- Lowercase blog URL: Bing AI Performance lists /blogpages/cheese-prep.html (lowercase) with 5 citations. It returns a real 404. The real page is /BlogPages/cheese-prep.html. Planned fix: a Render redirect from /blogpages/* to /BlogPages/*. Render may match case-insensitively and could loop, so test with curl on both cases right after adding it.
+- Old WordPress-style URLs seen in Google Analytics: /product-category/gifts/ and /semi-firm-cheese/ (both soft 404). /wp-login.php returns a 404 (bots). One old URL, /farmhouse-artisan-cheese-shares-the-art-of-the-charcuterie/, already redirects to boards.html.
+- /gift-boxes-copy-mockup.html is live (noindex, not in sitemap) and had 15 GA views. Remove it if it is no longer needed.
 - The lastmod dates in sitemap.xml are edited by hand. Update them when a page changes.
-- The domain used to run WordPress (Rank Math). Old WordPress URLs may still be known to Bing.
+- The domain used to run WordPress (Rank Math). Old WordPress URLs are still known to Bing (Site Explorer shows 184 URLs against about 26 real pages).
 - contact.html: the second inline script adds a click listener to #successModal before that element exists, so clicking outside the success popup does not close it (the Close button works).
 - .github/copilot-instructions.md still has stale details outside the forms (file structure, line counts, page count). The forms and email sections are current.
