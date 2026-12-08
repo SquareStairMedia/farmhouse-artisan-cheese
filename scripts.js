@@ -10,7 +10,8 @@ window.gtag = window.gtag || function () {};
     const protectedForms = [
         { formId: 'contactForm', action: 'contact', endpoint: '/api/contact' },
         { formId: 'newsletterForm', action: 'newsletter', endpoint: '/api/newsletter' },
-        { formId: 'giftBoxForm', action: 'gift_box_order', endpoint: '/api/gift-box-order' }
+        { formId: 'giftBoxForm', action: 'gift_box_order', endpoint: '/api/gift-box-order' },
+        { formId: 'boardOrderForm', action: 'board_order', endpoint: '/api/board-order' }
     ];
 
     function renderTurnstileWidgets() {

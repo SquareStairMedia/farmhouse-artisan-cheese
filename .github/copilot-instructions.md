@@ -34,6 +34,7 @@ All forms POST JSON to `https://farmhouse-backend.onrender.com`. The backend che
 - **Newsletter signup** (`/api/newsletter`): the popup form (on nearly every page) and the form on `newsletter.html`, handled in `scripts.js`. Subscribes to Campaign Monitor, emails the owner a consent record, sends the welcome email.
 - **Contact form** (`/api/contact`): `contact.html`, plus the Contact Us modals in `faq.html` and `boards.html`. Emails the owner and sends the visitor a confirmation.
 - **Gift box order** (`/api/gift-box-order`): the order modal in `gift-boxes.html`. Emails the owner an order summary and sends the visitor a confirmation.
+- **Board order request** (`/api/board-order`): the "Order a Board" modal in `boards.html`. Boards are custom, so it is a request: the owner gets a summary (reply goes to the customer), the customer gets a copy and is told the order is final once the shop confirms it. Pickup only, minimum 2 business days, Tuesday to Saturday in shop hours; the rules are in both `boards.html` and `server/index.js` and must match.
 - **Newsletter opt-in on the contact and gift box forms**: an optional, unticked checkbox sends `newsletterOptIn`. Only an explicit `true` subscribes the person (`handleNewsletterOptIn` in `server/index.js`). Never pre-tick it, never make it required, and never subscribe anyone who did not tick it. Consent is recorded in the owner email (date, form, page, wording shown). If Campaign Monitor fails, the message or order still succeeds and the owner email asks for a manual add.
 - **Consent wording lives in two places that must match**: the page HTML (the 4 checkboxes and the popup consent line) and `NEWSLETTER_CONSENT_TEXT` in `server/index.js`. Change both together.
 - Rate limiting: 5 requests per hour per IP, with a separate limit for each of the three endpoints.
@@ -100,7 +101,7 @@ All in `server/index.js`, all sent from `farmhouse-auto-reply@radarmagnet.com`.
 
 **Add a new page**: Copy structure from `index.html` (head metadata, nav, footer) → update navigation links on all pages
 
-**Update email templates**: Edit the HTML strings in `server/index.js` (the `/api/contact`, `/api/gift-box-order` handlers and `sendWelcomeEmail`)
+**Update email templates**: Edit the HTML strings in `server/index.js` (the `/api/contact`, `/api/gift-box-order`, `/api/board-order` handlers and `sendWelcomeEmail`)
 
 **Fix responsive behavior**: Modify breakpoints in `styles.css` (currently 768px for mobile)
 
