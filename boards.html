@@ -179,7 +179,8 @@
         }
 
         /* Contact CTA Button in Events & Gifting Section */
-        .contact-cta-button {
+        .contact-cta-button,
+        .board-order-button {
             display: inline-block;
             padding: 18px 60px;
             background: #000;
@@ -195,7 +196,8 @@
             margin-top: 30px;
         }
 
-        .contact-cta-button:hover {
+        .contact-cta-button:hover,
+        .board-order-button:hover {
             background: #fff;
             color: #000;
         }
@@ -348,6 +350,51 @@
             color: #000;
         }
 
+
+        /* ===== Board order request modal ===== */
+        #boardOrderModal .modal-content { max-width: 680px; }
+        #boardOrderModal .modal-content h2 { margin-bottom: 16px; }
+        .bo-subtitle { text-align: center; color: #555; font-size: 0.95em; line-height: 1.7; margin: 0 auto 36px; max-width: 520px; }
+        .bo-step { border: 0; padding: 0; margin: 0 0 34px; min-width: 0; }
+        .bo-step legend { font-size: 0.8em; letter-spacing: 3px; text-transform: uppercase; color: #999; padding: 0; margin-bottom: 20px; width: 100%; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .bo-label { display: block; margin-bottom: 10px; font-size: 0.85em; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; color: #000; }
+        .bo-hint { font-size: 0.85em; color: #777; margin: -4px 0 12px; line-height: 1.6; }
+        .bo-hint a { color: #000; font-weight: 700; font-style: italic; text-decoration: none; }
+        .bo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .bo-card { position: relative; display: block; border: 1px solid #e5e5e5; padding: 16px 18px 16px 46px; cursor: pointer; transition: border-color 0.3s ease, background 0.3s ease; text-transform: none; letter-spacing: 0.5px; margin: 0; }
+        .bo-card:hover { border-color: #bbb; }
+        .bo-card input { position: absolute; left: 18px; top: 19px; width: 16px; height: 16px; margin: 0; accent-color: #000; }
+        .bo-card strong { display: block; font-weight: 400; font-size: 0.95em; color: #000; margin-bottom: 4px; }
+        .bo-card span { display: block; font-size: 0.85em; color: #666; line-height: 1.5; }
+        .bo-card:has(input:checked) { border-color: #000; background: #fafafa; }
+        .bo-card:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
+        .bo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .bo-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e5e5e5; padding: 10px 14px; cursor: pointer; font-size: 0.85em; letter-spacing: 0.5px; color: #333; text-transform: none; margin: 0; transition: border-color 0.3s ease, background 0.3s ease; }
+        .bo-chip:hover { border-color: #bbb; }
+        .bo-chip input { width: 14px; height: 14px; margin: 0; accent-color: #000; }
+        .bo-chip:has(input:checked) { border-color: #000; background: #fafafa; color: #000; }
+        .bo-chip:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
+        /* Beat the generic .order-form label/input rules for cards and chips */
+        .order-form .bo-card, .order-form .bo-chip { text-transform: none; letter-spacing: 0.5px; margin: 0; }
+        .order-form .bo-chip { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85em; color: #333; }
+        .order-form .bo-card { display: block; }
+        .order-form .bo-card strong { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8em; }
+        .order-form .bo-card span { text-transform: none; letter-spacing: 0.3px; font-size: 0.85em; }
+        .order-form .bo-card input, .order-form .bo-chip input { width: 16px; height: 16px; padding: 0; border: 0; background: none; flex-shrink: 0; }
+        .order-form .bo-chip input { width: 14px; height: 14px; }
+        .bo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .order-form select { width: 100%; padding: 15px; border: 1px solid #e5e5e5; background: #fafafa; font-family: 'Helvetica Neue', 'Arial', sans-serif; font-size: 0.95em; font-weight: 300; letter-spacing: 1px; color: #000; border-radius: 0; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+        .order-form select:focus { outline: none; border-color: #000; background-color: #fff; }
+        .order-form select:disabled { color: #999; }
+        .bo-field-error { color: #b00020; font-size: 0.85em; margin: 8px 0 0; min-height: 0; }
+        .bo-group { margin-bottom: 25px; }
+        .bo-success { text-align: center; padding: 20px 0; }
+        .bo-success p { line-height: 1.8; color: #333; margin-bottom: 14px; }
+        @media (max-width: 600px) {
+            .bo-cards, .bo-row { grid-template-columns: 1fr; }
+            .bo-row { gap: 0; }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .modal-content {
@@ -476,7 +523,7 @@
                 <p style="color: #000;">Choose a <strong>beautifully arranged board</strong> crafted by Farmhouse Artisan Cheese, or <strong>bring your favourite board from home</strong> and let our team custom-fill it with the perfect mix of cheeses, charcuterie, and pairings tailored to your taste, guest list, and occasion.</p>
                 <p style="color: #000;"><i>(Minimum 2 business days required for advanced orders.)</i></p>
                 <div style="text-align: left; margin-top: 40px;">
-                <button class="contact-cta-button">Contact Us</button>
+                <button type="button" class="board-order-button">Order a Board</button>
             </div>
             </div>
         </div>
@@ -488,6 +535,7 @@
                 <h2>Events</h2>
                 <p>Planning a corporate event, client meeting, or team celebration? Our charcuterie spreads make hosting effortless and impressive. We also offer elegant <strong>seasonal gifting options</strong>, from curated boards to gift-ready selections, so you can wow clients, colleagues, friends, and family with zero stress.</p>
                 <p>Visit us in Oakville and chat with our knowledgeable staff about your next gathering. Whether you're hosting two people or twenty, we'll help you design a charcuterie experience that looks stunning, tastes incredible, and makes you the perfect host. For ideas by occasion, from holiday hosting to a quiet night in, see <a href="./BlogPages/charcuterie-board-for-every-occasion.html" style="color: #000; font-weight: 700; font-style: italic; text-decoration: none;">a charcuterie board for every occasion</a>.</p>
+                <button type="button" class="board-order-button">Order a Board</button>
             </div>
             <div class="content-image">
                 <img src="./assets/images/charcuterie-board-grapes.webp" alt="Charcuterie board with salami, cheeses, grapes and rosemary" loading="lazy" width="1316" height="1755" decoding="async">
@@ -688,6 +736,140 @@
     </div>
 </div>
 
+
+<!-- Board Order Request Modal -->
+<div class="order-modal" id="boardOrderModal" role="dialog" aria-modal="true" aria-labelledby="boardOrderTitle">
+    <div class="modal-content">
+        <button type="button" class="modal-close" id="boardOrderClose" aria-label="Close">&times;</button>
+        <div id="boardOrderFormWrap">
+        <h2 id="boardOrderTitle">Order a Board</h2>
+        <p class="bo-subtitle">Every board is made to order. Tell us what you have in mind and a member of our team will contact you to confirm the details and price before your order is final.</p>
+
+        <form id="boardOrderForm" class="order-form" novalidate>
+            <!-- Honeypot: hidden from humans, filled by bots -->
+            <input type="text" id="bo-website" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+
+            <fieldset class="bo-step">
+                <legend>1. Your board</legend>
+
+                <div class="bo-group">
+                    <span class="bo-label" id="bo-style-label">Board *</span>
+                    <div class="bo-cards" role="radiogroup" aria-labelledby="bo-style-label">
+                        <label class="bo-card"><input type="radio" name="boardStyle" value="farmhouse" checked><strong>A Farmhouse board</strong><span>Beautifully arranged on one of our boards.</span></label>
+                        <label class="bo-card"><input type="radio" name="boardStyle" value="byob"><strong>Bring your own board</strong><span>Drop off your favourite board and we&#8217;ll custom-fill it.</span></label>
+                    </div>
+                </div>
+
+                <div class="bo-row">
+                    <div class="form-group">
+                        <label for="bo-guests">Number of guests *</label>
+                        <input type="number" id="bo-guests" name="guests" min="1" max="200" inputmode="numeric" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bo-occasion">Occasion</label>
+                        <select id="bo-occasion" name="occasion">
+                            <option value="">Select (optional)</option>
+                            <option>Holiday gathering</option>
+                            <option>Dinner party</option>
+                            <option>Corporate event or client meeting</option>
+                            <option>Gift</option>
+                            <option>Birthday or celebration</option>
+                            <option>Family gathering</option>
+                            <option>Quiet night in</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="bo-hint" style="margin-top: -12px;">Not sure about quantities? See our guide to <a href="./BlogPages/how-much-cheese-per-person.html" target="_blank" rel="noopener">how much cheese per person</a>.</p>
+
+                <div class="bo-group">
+                    <span class="bo-label" id="bo-cheese-label">Cheeses *</span>
+                    <div class="bo-cards" role="radiogroup" aria-labelledby="bo-cheese-label">
+                        <label class="bo-card"><input type="radio" name="cheeseChoice" value="specialist" checked><strong>Ask our specialist</strong><span>A seasonal selection of what&#8217;s tasting best right now.</span></label>
+                        <label class="bo-card"><input type="radio" name="cheeseChoice" value="favourites"><strong>Pick your favourites</strong><span>List the cheeses you love in the details below.</span></label>
+                    </div>
+                </div>
+
+                <div class="bo-group">
+                    <span class="bo-label" id="bo-include-label">Also on the board</span>
+                    <p class="bo-hint">Choose any you&#8217;d like. Leave them all blank and we&#8217;ll choose for you.</p>
+                    <div class="bo-chips" role="group" aria-labelledby="bo-include-label">
+                        
+<label class="bo-chip"><input type="checkbox" name="include" value="meats">Cured meats</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="fresh-fruit">Fresh fruit</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="dried-fruit-nuts">Dried fruit &amp; nuts</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="crackers-bread">Crackers &amp; bread</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="preserves-honey">Preserves &amp; honey</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="olives-pickles">Olives &amp; pickles</label>                        <label class="bo-chip"><input type="checkbox" name="include" value="sweets">Chocolate &amp; sweets</label>
+                    </div>
+                </div>
+
+                <div class="bo-group">
+                    <span class="bo-label" id="bo-diet-label">Dietary needs</span>
+                    <p class="bo-hint">We&#8217;ll confirm any allergy or dietary needs with you before we build your board.</p>
+                    <div class="bo-chips" role="group" aria-labelledby="bo-diet-label">
+                        
+<label class="bo-chip"><input type="checkbox" name="dietary" value="vegetarian">Vegetarian (no meat)</label>                        <label class="bo-chip"><input type="checkbox" name="dietary" value="gluten-free">Gluten-free</label>                        <label class="bo-chip"><input type="checkbox" name="dietary" value="nut-free">Nut-free</label>                        <label class="bo-chip"><input type="checkbox" name="dietary" value="other">Other (tell us below)</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bo-details">Tell us about your board *</label>
+                    <textarea id="bo-details" name="details" required minlength="10" maxlength="2000" placeholder="Favourite cheeses, anything to avoid, a theme or colours, how you&#8217;ll serve it&#8230;"></textarea>
+                </div>
+            </fieldset>
+
+            <fieldset class="bo-step">
+                <legend>2. Pickup</legend>
+                <p class="bo-hint">Boards are for pickup at 345 Kerr Street. Please allow a minimum of 2 business days. We&#8217;re open Tuesday to Saturday.</p>
+                <div class="bo-row">
+                    <div class="form-group">
+                        <label for="bo-date">Pickup date *</label>
+                        <input type="date" id="bo-date" name="pickupDate" required>
+                        <p class="bo-field-error" id="bo-date-error" role="alert"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="bo-time">Pickup time *</label>
+                        <select id="bo-time" name="pickupTime" required disabled>
+                            <option value="">Choose a date first</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="bo-step">
+                <legend>3. Your details</legend>
+                <div class="form-group">
+                    <label for="bo-name">Name *</label>
+                    <input type="text" id="bo-name" name="name" required maxlength="100" autocomplete="name">
+                </div>
+                <div class="bo-row">
+                    <div class="form-group">
+                        <label for="bo-email">Email *</label>
+                        <input type="email" id="bo-email" name="email" required maxlength="254" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="bo-phone">Phone *</label>
+                        <input type="tel" id="bo-phone" name="phone" required maxlength="20" autocomplete="tel">
+                    </div>
+                </div>
+            <div class="newsletter-checkbox newsletter-optin">
+                <input type="checkbox" id="bo-newsletter-optin" name="newsletterOptIn">
+                <label for="bo-newsletter-optin">Please email me the monthly Farmhouse Gazette: recipes, seasonal selections and your "Cheese of the Month".</label>
+            </div>
+            <p class="newsletter-optin-note">(By checking this box, you provide express consent to receive electronic news and marketing promotions from Farmhouse Artisan Cheese. You can withdraw your consent and unsubscribe at any time by clicking the link at the bottom of our emails or by contacting us at info@farmhouseartisancheese.com.)</p>
+            </fieldset>
+
+            <button type="submit" class="modal-submit" id="bo-submit">Send Board Request</button>
+            <div id="boardOrderStatus" role="status" style="margin-top: 20px; text-align: center;"></div>
+        </form>
+        </div>
+
+        <div class="bo-success" id="boardOrderSuccess" hidden>
+            <h2>Thank You</h2>
+            <p>We&#8217;ve received your board request and sent a copy to your email.</p>
+            <p>A member of our team will contact you to confirm the details and price. Your order is final once we&#8217;ve confirmed it with you.</p>
+            <p>Questions in the meantime? Call us at <a href="tel:+19055829600" style="color: #000;">(905) 582-9600</a>.</p>
+            <button type="button" class="modal-submit" id="boardOrderDone" style="width: auto; padding: 18px 50px;">Close</button>
+        </div>
+    </div>
+</div>
+
 <script>
 // Get elements
 const modal = document.getElementById('orderModal');
@@ -794,6 +976,181 @@ document.querySelector('#contactForm').addEventListener('submit', async function
         statusDiv.style.color = 'red';
     }
 });
+</script>
+
+
+<script>
+// Board order request modal. Pickup rules must match BOARD_PICKUP_HOURS / BOARD_LEAD_BUSINESS_DAYS in server/index.js.
+(function () {
+    var HOURS = { 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [10, 18], 6: [10, 18] }; // Tue-Sat, 24h open/close
+    var LEAD_BUSINESS_DAYS = 2;
+    var MAX_DAYS_AHEAD = 180;
+    var ENDPOINT = 'https://farmhouse-backend.onrender.com/api/board-order';
+
+    var modal = document.getElementById('boardOrderModal');
+    var form = document.getElementById('boardOrderForm');
+    var formWrap = document.getElementById('boardOrderFormWrap');
+    var success = document.getElementById('boardOrderSuccess');
+    var dateInput = document.getElementById('bo-date');
+    var dateError = document.getElementById('bo-date-error');
+    var timeSelect = document.getElementById('bo-time');
+    var statusDiv = document.getElementById('boardOrderStatus');
+    var submitBtn = document.getElementById('bo-submit');
+    var lastTrigger = null;
+
+    function torontoToday() {
+        var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+        return get('year') + '-' + get('month') + '-' + get('day');
+    }
+    function parseYMD(str) { var p = str.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+    function toYMD(d) { return d.toISOString().slice(0, 10); }
+    function addDays(d, n) { return new Date(d.getTime() + n * 86400000); }
+    function earliestPickup() {
+        var d = parseYMD(torontoToday()), counted = 0;
+        while (counted < LEAD_BUSINESS_DAYS) { d = addDays(d, 1); if (HOURS[d.getUTCDay()]) counted++; }
+        return d;
+    }
+    function niceDate(d) {
+        return d.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    }
+    function slotLabel(mins) {
+        var h = Math.floor(mins / 60), m = mins % 60, ampm = h >= 12 ? 'pm' : 'am', h12 = ((h + 11) % 12) + 1;
+        return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+    }
+
+    function resetTimes(placeholder) {
+        timeSelect.innerHTML = '<option value="">' + placeholder + '</option>';
+        timeSelect.disabled = true;
+    }
+
+    function checkDate() {
+        dateError.textContent = '';
+        dateInput.setCustomValidity('');
+        if (!dateInput.value) { resetTimes('Choose a date first'); return false; }
+        var d = parseYMD(dateInput.value), min = earliestPickup(), msg = '';
+        if (isNaN(d)) msg = 'Please choose a pickup date.';
+        else if (d < min) msg = 'The earliest pickup is ' + niceDate(min) + '.';
+        else if (d > addDays(parseYMD(torontoToday()), MAX_DAYS_AHEAD)) msg = 'Please choose a date within the next 6 months.';
+        else if (!HOURS[d.getUTCDay()]) msg = 'We\'re closed Sundays and Mondays. Please choose Tuesday to Saturday.';
+        if (msg) {
+            dateError.textContent = msg;
+            dateInput.setCustomValidity(msg);
+            resetTimes('Choose a date first');
+            return false;
+        }
+        var hours = HOURS[d.getUTCDay()], keep = timeSelect.value;
+        var opts = ['<option value="">Select a time</option>'];
+        for (var m = hours[0] * 60; m <= hours[1] * 60 - 30; m += 30) {
+            var v = (Math.floor(m / 60) < 10 ? '0' : '') + Math.floor(m / 60) + ':' + (m % 60 === 0 ? '00' : '30');
+            opts.push('<option value="' + v + '"' + (v === keep ? ' selected' : '') + '>' + slotLabel(m) + '</option>');
+        }
+        timeSelect.innerHTML = opts.join('');
+        timeSelect.disabled = false;
+        return true;
+    }
+
+    function openBoardModal(e) {
+        lastTrigger = e && e.currentTarget ? e.currentTarget : null;
+        gtag('event', 'click', { 'event_category': 'Button', 'event_label': 'Order a Board - ' + document.title });
+        var min = earliestPickup();
+        dateInput.min = toYMD(min);
+        dateInput.max = toYMD(addDays(parseYMD(torontoToday()), MAX_DAYS_AHEAD));
+        if (dateInput.value) checkDate();
+        formWrap.hidden = false;
+        success.hidden = true;
+        statusDiv.textContent = '';
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () { var first = form.querySelector('input[name="boardStyle"]:checked'); if (first) first.focus(); }, 50);
+    }
+    function closeBoardModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+    }
+    function resetTurnstile() {
+        var widget = form.querySelector('.cf-turnstile');
+        if (widget && typeof window.turnstile !== 'undefined') { try { window.turnstile.reset(widget); } catch (err) {} }
+    }
+
+    document.querySelectorAll('.board-order-button').forEach(function (b) { b.addEventListener('click', openBoardModal); });
+    document.getElementById('boardOrderClose').addEventListener('click', closeBoardModal);
+    document.getElementById('boardOrderDone').addEventListener('click', closeBoardModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeBoardModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('active')) closeBoardModal(); });
+    dateInput.addEventListener('change', checkDate);
+
+    // Direct link: boards.html#order-a-board opens the form
+    if (window.location.hash === '#order-a-board') {
+        document.addEventListener('DOMContentLoaded', function () { openBoardModal(); });
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        statusDiv.textContent = '';
+        statusDiv.style.color = '';
+
+        var guests = document.getElementById('bo-guests');
+        var g = parseInt(guests.value, 10);
+        guests.setCustomValidity(!guests.value || isNaN(g) || g < 1 || g > 200 ? 'Please enter the number of guests (1 to 200).' : '');
+        var details = document.getElementById('bo-details');
+        details.setCustomValidity(details.value.trim().length < 10 ? 'Please tell us a little about the board you would like (at least a few words).' : '');
+        checkDate();
+        if (!form.reportValidity()) return;
+
+        var checked = function (name) {
+            return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; });
+        };
+        var data = {
+            boardStyle: form.querySelector('input[name="boardStyle"]:checked').value,
+            guests: g,
+            occasion: document.getElementById('bo-occasion').value,
+            cheeseChoice: form.querySelector('input[name="cheeseChoice"]:checked').value,
+            include: checked('include'),
+            dietary: checked('dietary'),
+            details: details.value.trim(),
+            pickupDate: dateInput.value,
+            pickupTime: timeSelect.value,
+            name: document.getElementById('bo-name').value.trim(),
+            email: document.getElementById('bo-email').value.trim(),
+            phone: document.getElementById('bo-phone').value.trim(),
+            newsletterOptIn: document.getElementById('bo-newsletter-optin').checked,
+            sourcePage: window.location.pathname,
+            website: document.getElementById('bo-website').value
+        };
+
+        submitBtn.disabled = true;
+        statusDiv.textContent = 'Sending...';
+        try {
+            var response = await fetch(ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            var result = {};
+            try { result = await response.json(); } catch (err) {}
+            if (!response.ok) throw new Error(result.error || 'Failed to send');
+
+            gtag('event', 'form_submit', { 'event_category': 'Board Order', 'event_label': 'Board Order Request - ' + document.title });
+            form.reset();
+            resetTimes('Choose a date first');
+            statusDiv.textContent = '';
+            formWrap.hidden = true;
+            success.hidden = false;
+            modal.querySelector('.modal-content').scrollTop = 0;
+            document.getElementById('boardOrderDone').focus();
+        } catch (error) {
+            statusDiv.textContent = (error && error.message && error.message !== 'Failed to send' && error.message !== 'Failed to fetch')
+                ? error.message
+                : 'Sorry, something went wrong. Please try again, or call us at (905) 582-9600.';
+            statusDiv.style.color = '#b00020';
+        } finally {
+            submitBtn.disabled = false;
+            resetTurnstile();
+        }
+    });
+})();
 </script>
 
 <!-- Cookie Consent Banner (PIPEDA Compliant) -->

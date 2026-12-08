@@ -221,6 +221,15 @@ const giftBoxLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// Rate limiting for charcuterie board order requests - 5 submissions per hour per IP
+const boardOrderLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  message: 'Too many board order requests from this IP, please try again later.',
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Health check endpoint
 app.get('/', (req, res) => {
   res.json({ status: 'Farmhouse Artisan Cheese API is running' });
@@ -516,6 +525,207 @@ app.post('/api/gift-box-order', giftBoxLimiter, async (req, res) => {
   } catch (error) {
     console.error('Error processing gift box order:', error);
     res.status(500).json({ error: 'Failed to process order' });
+  }
+});
+
+// ---- Charcuterie board order requests (boards.html) ----
+// Boards are custom, so this is a request the shop confirms by contacting the customer.
+// Pickup rules must match HOURS / LEAD_BUSINESS_DAYS in the boards.html script.
+const BOARD_PICKUP_HOURS = { 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [10, 18], 6: [10, 18] }; // Tue-Sat
+const BOARD_LEAD_BUSINESS_DAYS = 2;
+const BOARD_MAX_DAYS_AHEAD = 180;
+const BOARD_STYLES = { farmhouse: 'A Farmhouse board', byob: 'Bring your own board (customer drops off their board)' };
+const BOARD_CHEESE_CHOICES = { specialist: 'Ask our specialist (seasonal selection)', favourites: 'Pick your favourites (see details)' };
+const BOARD_INCLUDE = {
+  'meats': 'Cured meats', 'fresh-fruit': 'Fresh fruit', 'dried-fruit-nuts': 'Dried fruit & nuts',
+  'crackers-bread': 'Crackers & bread', 'preserves-honey': 'Preserves & honey',
+  'olives-pickles': 'Olives & pickles', 'sweets': 'Chocolate & sweets'
+};
+const BOARD_DIETARY = { 'vegetarian': 'Vegetarian (no meat)', 'gluten-free': 'Gluten-free', 'nut-free': 'Nut-free', 'other': 'Other (see details)' };
+const BOARD_OCCASIONS = ['Holiday gathering', 'Dinner party', 'Corporate event or client meeting', 'Gift',
+  'Birthday or celebration', 'Family gathering', 'Quiet night in', 'Other'];
+
+function torontoTodayUTC() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(new Date());
+  const get = (t) => Number(parts.find(p => p.type === t).value);
+  return new Date(Date.UTC(get('year'), get('month') - 1, get('day')));
+}
+
+function boardEarliestPickup() {
+  let d = torontoTodayUTC();
+  let counted = 0;
+  while (counted < BOARD_LEAD_BUSINESS_DAYS) {
+    d = new Date(d.getTime() + 86400000);
+    if (BOARD_PICKUP_HOURS[d.getUTCDay()]) counted++;
+  }
+  return d;
+}
+
+// Returns an error message, or null if the pickup date and time are acceptable.
+function validateBoardPickup(dateStr, timeStr) {
+  if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 'Please choose a pickup date';
+  if (typeof timeStr !== 'string' || !/^\d{2}:(00|30)$/.test(timeStr)) return 'Please choose a pickup time';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (isNaN(date) || date.getUTCDate() !== d) return 'Please choose a valid pickup date';
+  if (date < boardEarliestPickup()) return 'Please allow a minimum of 2 business days for board orders';
+  if (date > new Date(torontoTodayUTC().getTime() + BOARD_MAX_DAYS_AHEAD * 86400000)) return 'Please choose a pickup date within the next 6 months';
+  const hours = BOARD_PICKUP_HOURS[date.getUTCDay()];
+  if (!hours) return 'We are closed Sundays and Mondays. Please choose Tuesday to Saturday';
+  const [hh, mm] = timeStr.split(':').map(Number);
+  const mins = hh * 60 + mm;
+  if (mins < hours[0] * 60 || mins > hours[1] * 60 - 30) return 'Please choose a pickup time during our opening hours';
+  return null;
+}
+
+function formatBoardPickup(dateStr, timeStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const day = date.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const [hh, mm] = timeStr.split(':').map(Number);
+  const h12 = ((hh + 11) % 12) + 1;
+  return `${day} at ${h12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'pm' : 'am'}`;
+}
+
+app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
+  try {
+    const { name, email, phone, boardStyle, guests, occasion, cheeseChoice, include, dietary, details,
+      pickupDate, pickupTime, newsletterOptIn, sourcePage, website, turnstileToken, turnstileAction } = req.body;
+
+    const turnstileOk = turnstileAction === 'board_order' &&
+      await verifyTurnstileToken(turnstileToken, getClientIp(req), 'board_order');
+    if (!turnstileOk) {
+      return res.status(403).json({ error: 'Human verification failed. Please try again.' });
+    }
+
+    // Honeypot check: bots fill hidden fields, humans never see them
+    if (website) {
+      return res.json({ success: true, message: 'Board request received' });
+    }
+
+    if (!name || !email || !phone || !details) {
+      return res.status(400).json({ error: 'Name, email, phone and board details are required' });
+    }
+    if (typeof name !== 'string' || typeof email !== 'string' || typeof phone !== 'string' || typeof details !== 'string') {
+      return res.status(400).json({ error: 'Invalid form data' });
+    }
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address' });
+    }
+    if (name.length > 100 || email.length > 254 || phone.length > 20 || details.length > 2000) {
+      return res.status(400).json({ error: 'One or more fields exceed the maximum allowed length' });
+    }
+    if (details.trim().length < 10) {
+      return res.status(400).json({ error: 'Please tell us a little more about the board you would like' });
+    }
+    if (!Object.prototype.hasOwnProperty.call(BOARD_STYLES, boardStyle)) {
+      return res.status(400).json({ error: 'Please choose a board option' });
+    }
+    if (!Object.prototype.hasOwnProperty.call(BOARD_CHEESE_CHOICES, cheeseChoice)) {
+      return res.status(400).json({ error: 'Please choose how you would like your cheeses selected' });
+    }
+    const guestCount = Number(guests);
+    if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 200) {
+      return res.status(400).json({ error: 'Please enter the number of guests (1 to 200)' });
+    }
+    if (occasion && !BOARD_OCCASIONS.includes(occasion)) {
+      return res.status(400).json({ error: 'Invalid occasion' });
+    }
+    const includeList = Array.isArray(include) ? include : [];
+    const dietaryList = Array.isArray(dietary) ? dietary : [];
+    if (includeList.length > 20 || dietaryList.length > 20 ||
+        !includeList.every(v => Object.prototype.hasOwnProperty.call(BOARD_INCLUDE, v)) ||
+        !dietaryList.every(v => Object.prototype.hasOwnProperty.call(BOARD_DIETARY, v))) {
+      return res.status(400).json({ error: 'Invalid board selection' });
+    }
+    const pickupError = validateBoardPickup(pickupDate, pickupTime);
+    if (pickupError) {
+      return res.status(400).json({ error: pickupError });
+    }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(phone);
+    const safeDetails = escapeHtml(details.trim()).replace(/\n/g, '<br>');
+    const pickupText = escapeHtml(formatBoardPickup(pickupDate, pickupTime));
+    const includeText = includeList.length ? includeList.map(v => escapeHtml(BOARD_INCLUDE[v])).join(', ') : 'Our choice';
+    const dietaryText = dietaryList.length ? dietaryList.map(v => escapeHtml(BOARD_DIETARY[v])).join(', ') : 'None given';
+    const occasionText = occasion ? escapeHtml(occasion) : 'Not given';
+
+    const row = (label, value) => `<tr>
+          <td style="padding: 8px 16px 8px 0; vertical-align: top; white-space: nowrap;"><strong>${label}</strong></td>
+          <td style="padding: 8px 0; vertical-align: top;">${value}</td>
+        </tr>`;
+    const summary = `
+        <table style="border-collapse: collapse; width: 100%; max-width: 560px;">
+          <tbody>
+            ${row('Pickup', pickupText)}
+            ${row('Board', escapeHtml(BOARD_STYLES[boardStyle]))}
+            ${row('Guests', String(guestCount))}
+            ${row('Occasion', occasionText)}
+            ${row('Cheeses', escapeHtml(BOARD_CHEESE_CHOICES[cheeseChoice]))}
+            ${row('Also on the board', includeText)}
+            ${row('Dietary needs', dietaryText)}
+          </tbody>
+        </table>
+        <p><strong>Details:</strong></p>
+        <p>${safeDetails}</p>`;
+
+    const optIn = await handleNewsletterOptIn({
+      optIn: newsletterOptIn, name, email, form: 'board_order', sourcePage
+    });
+
+    await resend.emails.send({
+      from: 'farmhouse-auto-reply@radarmagnet.com',
+      to: [process.env.OWNER_EMAIL, process.env.BACKUP_EMAIL],
+      reply_to: email,
+      subject: `New Board Order Request from ${safeName} (pickup ${pickupDate})`,
+      html: `
+        <h2>New Charcuterie Board Request</h2>
+        <p>This is a request. Please contact the customer to confirm the details and price.</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Phone:</strong> ${safePhone}</p>
+        ${summary}
+        ${optIn.record}
+      `
+    });
+
+    await resend.emails.send({
+      from: 'farmhouse-auto-reply@radarmagnet.com',
+      to: email,
+      subject: 'Your Board Request — Farmhouse Artisan Cheese',
+      html: `
+        <h2>Thank you, ${safeName}!</h2>
+        <p>We've received your charcuterie board request. A member of our team will contact you to confirm the details and price. Your order is final once we've confirmed it with you.</p>
+        <h3>Your request</h3>
+        ${summary}
+        <p>Boards are for pickup at 345 Kerr Street, Oakville.</p>
+        ${optIn.optedIn ? '<p>Thank you for opting in to our newsletter, The Farmhouse Gazette. You can unsubscribe at any time using the link in any issue.</p>' : ''}
+        <p>If you have any questions in the meantime, you're always welcome to reach us by phone at (905) 582-9600, or stop by our shop on Kerr Street in Oakville.</p>
+        <br>
+        <p>Warmly,</p>
+        <p><strong>Farmhouse Artisan Cheese</strong></p>
+        <p>345 Kerr Street, Oakville, ON L6K 3B7</p>
+        <p>(905) 582-9600</p>
+      `
+    });
+
+    // Separate welcome email, only once they are actually on the list. The request is
+    // already delivered, so a failure here is logged and must not fail the request.
+    if (optIn.synced) {
+      try {
+        await sendWelcomeEmail(name, email);
+      } catch (error) {
+        console.error('Newsletter welcome email failed:', error.message);
+      }
+    }
+
+    res.json({ success: true, message: 'Board request received' });
+  } catch (error) {
+    console.error('Error processing board order request:', error);
+    res.status(500).json({ error: 'Failed to process board request' });
   }
 });
 
