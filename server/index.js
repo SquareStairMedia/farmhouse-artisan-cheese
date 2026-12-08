@@ -530,18 +530,12 @@ app.post('/api/gift-box-order', giftBoxLimiter, async (req, res) => {
 
 // ---- Charcuterie board order requests (boards.html) ----
 // Boards are custom, so this is a request the shop confirms by contacting the customer.
-// Pickup rules must match HOURS / LEAD_BUSINESS_DAYS in the boards.html script.
-const BOARD_PICKUP_HOURS = { 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [10, 18], 6: [10, 18] }; // Tue-Sat
-const BOARD_LEAD_BUSINESS_DAYS = 2;
+// Pickup rules must match PICKUP_HOURS / LEAD_BUSINESS_DAYS in the boards.html script.
+// Closed days are not blocked (they change over the holidays); the shop confirms every request.
+const BOARD_PICKUP_HOURS = [10, 18]; // pickup times offered, 24h
+const BOARD_LEAD_BUSINESS_DAYS = 2;  // counted Monday to Friday
 const BOARD_MAX_DAYS_AHEAD = 180;
 const BOARD_STYLES = { farmhouse: 'A Farmhouse board', byob: 'Bring your own board (customer drops off their board)' };
-const BOARD_CHEESE_CHOICES = { specialist: 'Ask our specialist (seasonal selection)', favourites: 'Pick your favourites (see details)' };
-const BOARD_INCLUDE = {
-  'meats': 'Cured meats', 'fresh-fruit': 'Fresh fruit', 'dried-fruit-nuts': 'Dried fruit & nuts',
-  'crackers-bread': 'Crackers & bread', 'preserves-honey': 'Preserves & honey',
-  'olives-pickles': 'Olives & pickles', 'sweets': 'Chocolate & sweets'
-};
-const BOARD_DIETARY = { 'vegetarian': 'Vegetarian (no meat)', 'gluten-free': 'Gluten-free', 'nut-free': 'Nut-free', 'other': 'Other (see details)' };
 const BOARD_OCCASIONS = ['Holiday gathering', 'Dinner party', 'Corporate event or client meeting', 'Gift',
   'Birthday or celebration', 'Family gathering', 'Quiet night in', 'Other'];
 
@@ -557,7 +551,8 @@ function boardEarliestPickup() {
   let counted = 0;
   while (counted < BOARD_LEAD_BUSINESS_DAYS) {
     d = new Date(d.getTime() + 86400000);
-    if (BOARD_PICKUP_HOURS[d.getUTCDay()]) counted++;
+    const weekday = d.getUTCDay();
+    if (weekday >= 1 && weekday <= 5) counted++;
   }
   return d;
 }
@@ -571,11 +566,10 @@ function validateBoardPickup(dateStr, timeStr) {
   if (isNaN(date) || date.getUTCDate() !== d) return 'Please choose a valid pickup date';
   if (date < boardEarliestPickup()) return 'Please allow a minimum of 2 business days for board orders';
   if (date > new Date(torontoTodayUTC().getTime() + BOARD_MAX_DAYS_AHEAD * 86400000)) return 'Please choose a pickup date within the next 6 months';
-  const hours = BOARD_PICKUP_HOURS[date.getUTCDay()];
-  if (!hours) return 'We are closed Sundays and Mondays. Please choose Tuesday to Saturday';
+  const hours = BOARD_PICKUP_HOURS;
   const [hh, mm] = timeStr.split(':').map(Number);
   const mins = hh * 60 + mm;
-  if (mins < hours[0] * 60 || mins > hours[1] * 60 - 30) return 'Please choose a pickup time during our opening hours';
+  if (mins < hours[0] * 60 || mins > hours[1] * 60 - 30) return 'Please choose a pickup time between 10:00 am and 5:30 pm';
   return null;
 }
 
@@ -590,7 +584,7 @@ function formatBoardPickup(dateStr, timeStr) {
 
 app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
   try {
-    const { name, email, phone, boardStyle, guests, occasion, cheeseChoice, include, dietary, details,
+    const { name, email, phone, boardStyle, guests, occasion, details,
       pickupDate, pickupTime, newsletterOptIn, sourcePage, website, turnstileToken, turnstileAction } = req.body;
 
     const turnstileOk = turnstileAction === 'board_order' &&
@@ -622,22 +616,12 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
     if (!Object.prototype.hasOwnProperty.call(BOARD_STYLES, boardStyle)) {
       return res.status(400).json({ error: 'Please choose a board option' });
     }
-    if (!Object.prototype.hasOwnProperty.call(BOARD_CHEESE_CHOICES, cheeseChoice)) {
-      return res.status(400).json({ error: 'Please choose how you would like your cheeses selected' });
-    }
     const guestCount = Number(guests);
     if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 200) {
       return res.status(400).json({ error: 'Please enter the number of guests (1 to 200)' });
     }
     if (occasion && !BOARD_OCCASIONS.includes(occasion)) {
       return res.status(400).json({ error: 'Invalid occasion' });
-    }
-    const includeList = Array.isArray(include) ? include : [];
-    const dietaryList = Array.isArray(dietary) ? dietary : [];
-    if (includeList.length > 20 || dietaryList.length > 20 ||
-        !includeList.every(v => Object.prototype.hasOwnProperty.call(BOARD_INCLUDE, v)) ||
-        !dietaryList.every(v => Object.prototype.hasOwnProperty.call(BOARD_DIETARY, v))) {
-      return res.status(400).json({ error: 'Invalid board selection' });
     }
     const pickupError = validateBoardPickup(pickupDate, pickupTime);
     if (pickupError) {
@@ -649,8 +633,6 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
     const safePhone = escapeHtml(phone);
     const safeDetails = escapeHtml(details.trim()).replace(/\n/g, '<br>');
     const pickupText = escapeHtml(formatBoardPickup(pickupDate, pickupTime));
-    const includeText = includeList.length ? includeList.map(v => escapeHtml(BOARD_INCLUDE[v])).join(', ') : 'Our choice';
-    const dietaryText = dietaryList.length ? dietaryList.map(v => escapeHtml(BOARD_DIETARY[v])).join(', ') : 'None given';
     const occasionText = occasion ? escapeHtml(occasion) : 'Not given';
 
     const row = (label, value) => `<tr>
@@ -664,9 +646,6 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
             ${row('Board', escapeHtml(BOARD_STYLES[boardStyle]))}
             ${row('Guests', String(guestCount))}
             ${row('Occasion', occasionText)}
-            ${row('Cheeses', escapeHtml(BOARD_CHEESE_CHOICES[cheeseChoice]))}
-            ${row('Also on the board', includeText)}
-            ${row('Dietary needs', dietaryText)}
           </tbody>
         </table>
         <p><strong>Details:</strong></p>
