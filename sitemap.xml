@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://farmhouseartisancheese.com/boards.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://farmhouseartisancheese.com/gift-boxes.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://farmhouseartisancheese.com/recipes.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://farmhouseartisancheese.com/notes.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -91,8 +91,14 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://farmhouseartisancheese.com/BlogPages/charcuterie-board-for-every-occasion.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://farmhouseartisancheese.com/BlogPages/choose-the-perfect-gift-box.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
