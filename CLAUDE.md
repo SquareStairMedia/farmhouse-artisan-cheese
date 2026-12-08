@@ -26,7 +26,8 @@
 - Every new blog post or recipe also needs: a card on notes.html (blog only), an entry in sitemap.xml with today's lastmod, a line in llms.txt, and updated lastmod for every existing page that gets a new link.
 - Do not edit visible FAQ text without also updating its FAQPage schema; they must match.
 - November 2026 links added: gift box blog (choose-the-perfect-gift-box.html) is linked from notes.html, how-much-cheese-per-person (Next Post), blog-gift-worth-savouring and gift-boxes.html, and links out to gift-boxes, contact, blog-gift-worth-savouring and how-much-cheese-per-person. The Raclette recipe (recipes.html#raclette) is linked from back-to-busy and lactose, and links out to lactose and back-to-busy.
-- Still to consider: cheeses.html does not mention Raclette or Laguiole. Add them there when stocked so newsletter and recipe links to the cheeses page land on something relevant.
+- December 2026 links added: board blog (charcuterie-board-for-every-occasion.html) is linked from notes.html, boards.html (Events), choose-the-perfect-gift-box (Next Post) and the fondue recipe, and links out to how-much-cheese-per-person, choose-the-perfect-gift-box, cheese-prep, ontario-food-cheese-pairings, boards.html and recipes.html#fondue. The Five Brothers Holiday Fondue (recipes.html#fondue) links out to the board blog.
+- Still to consider: cheeses.html does not mention Raclette, Laguiole or Five Brothers Reserve. Add them there when stocked so newsletter and recipe links to the cheeses page land on something relevant.
 
 ## Newsletter opt-in (CASL)
 - Contact forms (contact.html, and the Contact Us modals in faq.html and boards.html) and the gift box order form (gift-boxes.html) have an optional, unchecked "send me The Farmhouse Gazette" checkbox. Only a ticked box subscribes someone; contact and orders never do on their own.
