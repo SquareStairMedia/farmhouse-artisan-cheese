@@ -535,9 +535,7 @@ app.post('/api/gift-box-order', giftBoxLimiter, async (req, res) => {
 const BOARD_PICKUP_HOURS = [10, 18]; // pickup times offered, 24h
 const BOARD_LEAD_BUSINESS_DAYS = 2;  // counted Monday to Friday
 const BOARD_MAX_DAYS_AHEAD = 180;
-const BOARD_STYLES = { farmhouse: 'A Farmhouse board', byob: 'Bring your own board (customer drops off their board)' };
-const BOARD_OCCASIONS = ['Holiday gathering', 'Dinner party', 'Corporate event or client meeting', 'Gift',
-  'Birthday or celebration', 'Family gathering', 'Quiet night in', 'Other'];
+const BOARD_SERVING = { appetizers: 'Appetizers', main: 'Main meal' };
 
 function torontoTodayUTC() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -584,7 +582,7 @@ function formatBoardPickup(dateStr, timeStr) {
 
 app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
   try {
-    const { name, email, phone, boardStyle, guests, occasion, details,
+    const { name, email, phone, guests, serving, details,
       pickupDate, pickupTime, newsletterOptIn, sourcePage, website, turnstileToken, turnstileAction } = req.body;
 
     const turnstileOk = turnstileAction === 'board_order' &&
@@ -613,15 +611,13 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
     if (details.trim().length < 10) {
       return res.status(400).json({ error: 'Please tell us a little more about the board you would like' });
     }
-    if (!Object.prototype.hasOwnProperty.call(BOARD_STYLES, boardStyle)) {
-      return res.status(400).json({ error: 'Please choose a board option' });
-    }
     const guestCount = Number(guests);
     if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 200) {
       return res.status(400).json({ error: 'Please enter the number of guests (1 to 200)' });
     }
-    if (occasion && !BOARD_OCCASIONS.includes(occasion)) {
-      return res.status(400).json({ error: 'Invalid occasion' });
+    // The form requires it; a page cached from before this field existed may not send it.
+    if (serving && !Object.prototype.hasOwnProperty.call(BOARD_SERVING, serving)) {
+      return res.status(400).json({ error: 'Please choose appetizers or main meal' });
     }
     const pickupError = validateBoardPickup(pickupDate, pickupTime);
     if (pickupError) {
@@ -633,7 +629,7 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
     const safePhone = escapeHtml(phone);
     const safeDetails = escapeHtml(details.trim()).replace(/\n/g, '<br>');
     const pickupText = escapeHtml(formatBoardPickup(pickupDate, pickupTime));
-    const occasionText = occasion ? escapeHtml(occasion) : 'Not given';
+    const servingText = serving ? BOARD_SERVING[serving] : 'Not given';
 
     const row = (label, value) => `<tr>
           <td style="padding: 8px 16px 8px 0; vertical-align: top; white-space: nowrap;"><strong>${label}</strong></td>
@@ -643,9 +639,8 @@ app.post('/api/board-order', boardOrderLimiter, async (req, res) => {
         <table style="border-collapse: collapse; width: 100%; max-width: 560px;">
           <tbody>
             ${row('Pickup', pickupText)}
-            ${row('Board', escapeHtml(BOARD_STYLES[boardStyle]))}
             ${row('Guests', String(guestCount))}
-            ${row('Occasion', occasionText)}
+            ${row('Appetizers or main meal', servingText)}
           </tbody>
         </table>
         <p><strong>Details:</strong></p>
