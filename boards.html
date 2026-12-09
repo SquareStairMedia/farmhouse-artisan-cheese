@@ -372,33 +372,16 @@
         .bo-subtitle { text-align: center; color: #555; font-size: 0.95em; line-height: 1.7; margin: 0 auto 36px; max-width: 520px; }
         .bo-step { border: 0; padding: 0; margin: 0 0 34px; min-width: 0; }
         .bo-step legend { font-size: 0.8em; letter-spacing: 3px; text-transform: uppercase; color: #999; padding: 0; margin-bottom: 20px; width: 100%; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .bo-label { display: block; margin-bottom: 10px; font-size: 0.85em; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; color: #000; }
         .bo-hint { font-size: 0.85em; color: #777; margin: -4px 0 12px; line-height: 1.6; }
-        .bo-hint a { color: #000; font-weight: 700; font-style: italic; text-decoration: none; }
-        .bo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .bo-card { position: relative; display: block; border: 1px solid #e5e5e5; padding: 16px 18px 16px 46px; cursor: pointer; transition: border-color 0.3s ease, background 0.3s ease; text-transform: none; letter-spacing: 0.5px; margin: 0; }
-        .bo-card:hover { border-color: #bbb; }
-        .bo-card input { position: absolute; left: 18px; top: 19px; width: 16px; height: 16px; margin: 0; accent-color: #000; }
-        .bo-card strong { display: block; font-weight: 400; font-size: 0.95em; color: #000; margin-bottom: 4px; }
-        .bo-card span { display: block; font-size: 0.85em; color: #666; line-height: 1.5; }
-        .bo-card:has(input:checked) { border-color: #000; background: #fafafa; }
-        .bo-card:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
-        /* Beat the generic .order-form label/input rules for cards and chips */
-        .order-form .bo-card { text-transform: none; letter-spacing: 0.5px; margin: 0; }
-        .order-form .bo-card { display: block; }
-        .order-form .bo-card strong { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8em; }
-        .order-form .bo-card span { text-transform: none; letter-spacing: 0.3px; font-size: 0.85em; }
-        .order-form .bo-card input { width: 16px; height: 16px; padding: 0; border: 0; background: none; flex-shrink: 0; }
         .bo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .order-form select { width: 100%; padding: 15px; border: 1px solid #e5e5e5; background: #fafafa; font-family: 'Helvetica Neue', 'Arial', sans-serif; font-size: 0.95em; font-weight: 300; letter-spacing: 1px; color: #000; border-radius: 0; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
         .order-form select:focus { outline: none; border-color: #000; background-color: #fff; }
         .order-form select:disabled { color: #999; }
         .bo-field-error { color: #b00020; font-size: 0.85em; margin: 8px 0 0; min-height: 0; }
-        .bo-group { margin-bottom: 25px; }
         .bo-success { text-align: center; padding: 20px 0; }
         .bo-success p { line-height: 1.8; color: #333; margin-bottom: 14px; }
         @media (max-width: 600px) {
-            .bo-cards, .bo-row { grid-template-columns: 1fr; }
+            .bo-row { grid-template-columns: 1fr; }
             .bo-row { gap: 0; }
         }
 
@@ -757,15 +740,7 @@
             <input type="text" id="bo-website" name="website" style="display:none;" tabindex="-1" autocomplete="off">
 
             <fieldset class="bo-step">
-                <legend>1. Your board</legend>
-
-                <div class="bo-group">
-                    <span class="bo-label" id="bo-style-label">Board *</span>
-                    <div class="bo-cards" role="radiogroup" aria-labelledby="bo-style-label">
-                        <label class="bo-card"><input type="radio" name="boardStyle" value="farmhouse" checked><strong>A Farmhouse board</strong><span>Beautifully arranged on one of our boards.</span></label>
-                        <label class="bo-card"><input type="radio" name="boardStyle" value="byob"><strong>Bring your own board</strong><span>Drop off your favourite board and we&#8217;ll custom-fill it.</span></label>
-                    </div>
-                </div>
+                <legend>1. Your request</legend>
 
                 <div class="bo-row">
                     <div class="form-group">
@@ -773,25 +748,18 @@
                         <input type="number" id="bo-guests" name="guests" min="1" max="200" inputmode="numeric" required>
                     </div>
                     <div class="form-group">
-                        <label for="bo-occasion">Occasion</label>
-                        <select id="bo-occasion" name="occasion">
-                            <option value="">Select (optional)</option>
-                            <option>Holiday gathering</option>
-                            <option>Dinner party</option>
-                            <option>Corporate event or client meeting</option>
-                            <option>Gift</option>
-                            <option>Birthday or celebration</option>
-                            <option>Family gathering</option>
-                            <option>Quiet night in</option>
-                            <option>Other</option>
+                        <label for="bo-serving">Appetizers or main meal *</label>
+                        <select id="bo-serving" name="serving" required>
+                            <option value="">Choose one</option>
+                            <option value="appetizers">Appetizers</option>
+                            <option value="main">Main meal</option>
                         </select>
                     </div>
                 </div>
-                <p class="bo-hint" style="margin: -12px 0 25px;">Not sure about quantities? See our guide to <a href="./BlogPages/how-much-cheese-per-person.html" target="_blank" rel="noopener">how much cheese per person</a>.</p>
 
                 <div class="form-group">
                     <label for="bo-details">Tell us about your board *</label>
-                    <textarea id="bo-details" name="details" required minlength="10" maxlength="2000" placeholder="Favourite cheeses or our specialist&#8217;s choice, meats and extras, allergies or dietary needs, a theme or colours&#8230;"></textarea>
+                    <textarea id="bo-details" name="details" required minlength="10" maxlength="2000" placeholder="Favourite cheeses or our specialist&#8217;s choice, meats and extras, allergies or dietary needs, a theme or colours, or if you&#8217;re bringing your own board&#8230;"></textarea>
                 </div>
             </fieldset>
 
@@ -836,7 +804,7 @@
             <p class="newsletter-optin-note">(By checking this box, you provide express consent to receive electronic news and marketing promotions from Farmhouse Artisan Cheese. You can withdraw your consent and unsubscribe at any time by clicking the link at the bottom of our emails or by contacting us at info@farmhouseartisancheese.com.)</p>
             </fieldset>
 
-            <button type="submit" class="modal-submit" id="bo-submit">Request Your Board</button>
+            <button type="submit" class="modal-submit" id="bo-submit">Submit Your Request</button>
             <div id="boardOrderStatus" role="status" style="margin-top: 20px; text-align: center;"></div>
         </form>
         </div>
@@ -1043,7 +1011,7 @@ document.querySelector('#contactForm').addEventListener('submit', async function
         statusDiv.textContent = '';
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
-        setTimeout(function () { var first = form.querySelector('input[name="boardStyle"]:checked'); if (first) first.focus(); }, 50);
+        setTimeout(function () { document.getElementById('bo-guests').focus(); }, 50);
     }
     function closeBoardModal() {
         modal.classList.remove('active');
@@ -1081,9 +1049,8 @@ document.querySelector('#contactForm').addEventListener('submit', async function
         if (!form.reportValidity()) return;
 
         var data = {
-            boardStyle: form.querySelector('input[name="boardStyle"]:checked').value,
             guests: g,
-            occasion: document.getElementById('bo-occasion').value,
+            serving: document.getElementById('bo-serving').value,
             details: details.value.trim(),
             pickupDate: dateInput.value,
             pickupTime: timeSelect.value,
