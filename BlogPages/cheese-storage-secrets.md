@@ -22,7 +22,7 @@ Wrap each cheese individually. Parchment paper or cheese paper is ideal because 
 
 Keep cheeses separate from strong-smelling foods. Cheese absorbs odors readily, so don't pack it next to smoked fish or anything particularly pungent unless you want your cheddar tasting like your lunch.
 
-Use a good cooler with ice packs. You don't need anything fancy, but consistent cool temperatures (not freezing) are key. Place ice packs on top and bottom if possible, and avoid opening the cooler more than necessary during the drive.
+Use a good cooler with ice packs. You don't need anything fancy, but consistent cold temperatures of 4°C (40°F) or colder (not freezing) are key. Place ice packs on top and bottom if possible, and avoid opening the cooler more than necessary during the drive.
 
 Bring cheese to room temperature before serving. This is the secret that elevates everything. Pull your cheese out of the cooler 30 to 60 minutes before you plan to eat. Cold cheese is muted. Room-temperature cheese is expressive, with all its flavor and texture on full display.
 
@@ -44,11 +44,11 @@ Dark chocolate is an underrated pairing that travels perfectly. A good bar of 70
 What to Do If Things Don't Go Perfectly  
 Sometimes the cooler gets too warm, or you forget to wrap something properly, or the cheese sits in the sun for 20 minutes while you're unloading the car. Here's what you need to know.
 
-If a cheese gets too warm and starts to "sweat" or look oily, that's usually just the fat separating slightly. Blot it gently with a paper towel, let it come to room temperature properly, and it'll likely taste just fine.
+If a hard or aged cheese gets too warm and starts to "sweat" or look oily, that's usually just the fat separating slightly. Blot it gently with a paper towel, let it come to room temperature properly, and it'll likely taste just fine. Soft and fresh cheeses like brie, chèvre or ricotta, and sliced meats, are a different story. If they've been out of the cooler, or in a cooler that lost its chill, for more than two hours, or an hour on a hot day, leave them behind.
 
-If a cheese develops a bit of surface mold (and it's a cheese that wasn't supposed to have mold), simply cut away the affected area with a clean knife. Hard and semi-firm cheeses are forgiving this way.
+If a hard cheese develops a bit of surface mold (and it's a cheese that wasn't supposed to have mold), cut away at least 2.5 cm (1 inch) around and below the spot with a clean knife, keeping the knife out of the mold itself. Hard and semi-firm cheeses are forgiving this way. Soft, fresh, shredded or crumbled cheeses aren't. If unexpected mold shows up on those, throw them out.
 
-If something smells genuinely off, not just strong, but actually spoiled, trust your instincts and leave it behind. But in our experience, this rarely happens if you've packed thoughtfully.
+If something smells genuinely off, not just strong, but actually spoiled, trust your instincts and leave it behind. Just don't rely on the reverse: you can't tell whether food is safe by its smell or taste. If you're not sure something stayed cold enough, the old rule applies: when in doubt, throw it out. In our experience, though, this rarely happens if you've packed thoughtfully.
 
 The Real Secret  
 What we've learned after years of helping customers pack for cottages, campsites, and road trips is this: the best travel cheese is the one you're excited to eat. It's not about following rigid rules or achieving perfection. It's about bringing something delicious that suits your plans, your companions, and the kind of weekend you're hoping to have.
@@ -57,4 +57,6 @@ A simple wedge of aged cheddar, a good knife, a sleeve of crackers, and a jar of
 
 So pack thoughtfully, store carefully, and enjoy every bite. Your next favourite cheese moment might just happen under an open sky.
 
-Stop by the shop and we'll help you choose the perfect cheeses for wherever you're headed this weekend.  
+Stop by the shop and we'll help you choose the perfect cheeses for wherever you're headed this weekend.
+
+*These are friendly tips from behind our counter, not hard and fast rules. Every cooler, trip and cheese is a little different, and if you're ever unsure, just ask us.*  
