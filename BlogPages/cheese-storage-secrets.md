@@ -59,4 +59,4 @@ So pack thoughtfully, store carefully, and enjoy every bite. Your next favourite
 
 Stop by the shop and we'll help you choose the perfect cheeses for wherever you're headed this weekend.
 
-*These are friendly tips from behind our counter, not hard and fast rules. Every cooler, trip and cheese is a little different, so trust your common sense.*  
+*These are friendly tips from behind our counter, not hard and fast rules. Every cooler, trip and cheese is a little different, and if you're ever unsure, just ask us.*  
