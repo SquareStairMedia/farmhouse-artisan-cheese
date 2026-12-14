@@ -59,6 +59,7 @@
   - llms.txt Hours line. Regular: `**Hours:** Tuesday–Thursday 11am–5pm · Friday–Saturday 10am–6pm · Closed Sunday and Monday`.
   - BlogPages/charcuterie-board-for-every-occasion.html "Come Say Hello" box. Regular: "Tue to Thu: 11am to 5pm. Fri and Sat: 10am to 6pm. Closed Sunday and Monday."
   - sitemap.xml: update lastmod for index, contact, faq and the board blog when reverting.
+  - Holiday hours banner under the header on every page: one self-contained block near the top of scripts.js (its own styles, mobile first: two centred lines on phones, one line from 600px). It hides itself after 2026-12-22 (Toronto time), so it never shows wrong hours, but delete the block when reverting. Light grey strip (#fafafa, #e5e5e5 border) under the black header, not sticky, no close button, by design (added 2026-12-14 at the owner's request).
 - Board pickup times (10:00 am to 5:30 pm, boards.html PICKUP_HOURS and server BOARD_PICKUP_HOURS) already fit inside both sets of hours and were not changed. Past newsletter issues keep the hours they were sent with.
 - Google Business Profile hours are outside this repo; the owner updates them there.
 

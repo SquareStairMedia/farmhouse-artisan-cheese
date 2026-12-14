@@ -4,6 +4,51 @@
 // Nothing is sent or stored by this stub; loadGoogleAnalytics replaces it with the real gtag.
 window.gtag = window.gtag || function () {};
 
+// TEMPORARY holiday hours banner, under the header on every page.
+// Shows until HOLIDAY_HOURS_LAST_DAY (Toronto time), then hides itself.
+// To remove for good after Dec 22, delete this whole block (see CLAUDE.md "Store hours").
+// Runs right away (not on DOMContentLoaded): scripts.js loads after <header> on every page,
+// so the banner is in place before first paint and does not push the page down later.
+// Styles are mobile first: two short centred lines on phones, one line from 600px up.
+(function () {
+    const HOLIDAY_HOURS_LAST_DAY = '2026-12-22';
+    let today;
+    try {
+        today = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+    } catch (e) {
+        today = new Date().toISOString().slice(0, 10);
+    }
+    if (today > HOLIDAY_HOURS_LAST_DAY) return;
+
+    const header = document.querySelector('header');
+    if (!header || document.querySelector('.hours-banner')) return;
+
+    const style = document.createElement('style');
+    style.textContent =
+        '.hours-banner{background:#fafafa;border-bottom:1px solid #e5e5e5;color:#000;' +
+        'text-align:center;padding:10px 5%;font-size:0.75rem;line-height:1.5;font-weight:300;}' +
+        '.hours-banner p{margin:0;}' +
+        '.hours-banner__label{display:block;font-weight:400;text-transform:uppercase;letter-spacing:2px;}' +
+        '.hours-banner__sep{display:none;}' +
+        '.hours-banner__nw{white-space:nowrap;}' +
+        '@media (min-width:600px){' +
+        '.hours-banner{padding:12px 5%;font-size:0.8rem;}' +
+        '.hours-banner__label{display:inline;}' +
+        '.hours-banner__sep{display:inline;padding:0 0.75em;color:#767676;}}';
+    document.head.appendChild(style);
+
+    const banner = document.createElement('aside');
+    banner.className = 'hours-banner';
+    banner.setAttribute('aria-label', 'Holiday hours');
+    banner.innerHTML =
+        '<p><span class="hours-banner__label">Holiday Hours</span> ' +
+        '<span class="hours-banner__sep" aria-hidden="true">&middot;</span>' +
+        '<span>Open every day, <span class="hours-banner__nw">10am&ndash;6pm,</span> <span class="hours-banner__nw">until December 22</span></span></p>';
+    header.insertAdjacentElement('afterend', banner);
+})();
+
 // Cloudflare Turnstile integration for protected Farmhouse forms
 (function () {
     const SITE_KEY = '0x4AAAAAAEc-nxZGguvkII8J';
